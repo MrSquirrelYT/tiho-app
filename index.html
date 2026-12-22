@@ -1387,9 +1387,29 @@
       document.getElementById('profilePersonalId').textContent = `ID: ${getPersonalId()}`;
     }
 
+    function syncTplSelector() {
+      const txt = (state.reply_text || '').trim();
+      const keys = Object.keys(TEMPLATES);
+      const matchKey = keys.find(k => TEMPLATES[k].trim() === txt) || (TEMPLATES[state.reply_key] && TEMPLATES[state.reply_key].trim() === txt ? state.reply_key : null);
+      const btns = Array.from(document.querySelectorAll('.tpl-btn'));
+      const thumb = document.getElementById('tplThumb');
+      if (matchKey) {
+        state.reply_key = matchKey;
+        const idx = btns.findIndex(b => b.dataset.tpl === matchKey);
+        if (idx >= 0) {
+          if (thumb) { thumb.style.opacity = '1'; thumb.style.transform = `translateX(${idx * 100}%)`; }
+          btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+          return;
+        }
+      }
+      if (thumb) thumb.style.opacity = '0';
+      btns.forEach(b => b.classList.remove('active'));
+    }
+
     function renderPreview() {
       document.getElementById('bubblePreview').textContent = state.reply_text || TEMPLATES.soft;
       document.getElementById('previewTime').textContent = nowTime();
+      syncTplSelector();
     }
 
     function updateDelay(sec) {
@@ -1505,11 +1525,11 @@
       document.getElementById('replyText').value = state.reply_text;
       document.getElementById('tplThumb').style.transform = `translateX(${i*100}%)`;
       document.querySelectorAll('.tpl-btn').forEach(x => x.classList.toggle('active', x === b));
-      persist(); renderPreview();
+      persist(); renderPreview(); syncToBot({ reply_text: state.reply_text }, false);
     }));
-    document.getElementById('replyText').addEventListener('input', e => { state.reply_text = e.target.value; persist(); renderPreview(); });
-    document.getElementById('delaySlider').addEventListener('input', e => updateDelay(Number(e.target.value)));
-    document.querySelectorAll('.delay-btn').forEach(b => b.addEventListener('click', () => { haptic(); updateDelay(Number(b.dataset.delay)); }));
+    document.getElementById('replyText').addEventListener('input', e => { state.reply_text = e.target.value; persist(); renderPreview(); queueSync({ reply_text: state.reply_text }); });
+    document.getElementById('delaySlider').addEventListener('input', e => { const v = Number(e.target.value); updateDelay(v); queueSync({ debounce_sec: v }); });
+    document.querySelectorAll('.delay-btn').forEach(b => b.addEventListener('click', () => { haptic(); const v = Number(b.dataset.delay); updateDelay(v); syncToBot({ debounce_sec: v }, false); }));
     document.getElementById('quietToggle').addEventListener('click', () => { haptic(); state.quiet_enabled = !state.quiet_enabled; document.getElementById('quietToggle').classList.toggle('on', state.quiet_enabled); persist(); renderSchedule(); syncToBot({ quiet_enabled: state.quiet_enabled }, false); });
     document.querySelectorAll('.sched-btn').forEach(b => b.addEventListener('click', () => {
       haptic(); const p = b.dataset.sched;
