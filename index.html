@@ -1510,7 +1510,7 @@
     document.getElementById('replyText').addEventListener('input', e => { state.reply_text = e.target.value; persist(); renderPreview(); });
     document.getElementById('delaySlider').addEventListener('input', e => updateDelay(Number(e.target.value)));
     document.querySelectorAll('.delay-btn').forEach(b => b.addEventListener('click', () => { haptic(); updateDelay(Number(b.dataset.delay)); }));
-    document.getElementById('quietToggle').addEventListener('click', () => { haptic(); state.quiet_enabled = !state.quiet_enabled; document.getElementById('quietToggle').classList.toggle('on', state.quiet_enabled); persist(); renderSchedule(); });
+    document.getElementById('quietToggle').addEventListener('click', () => { haptic(); state.quiet_enabled = !state.quiet_enabled; document.getElementById('quietToggle').classList.toggle('on', state.quiet_enabled); persist(); renderSchedule(); syncToBot({ quiet_enabled: state.quiet_enabled }, false); });
     document.querySelectorAll('.sched-btn').forEach(b => b.addEventListener('click', () => {
       haptic(); const p = b.dataset.sched;
       if (p === 'weekdays') { state.quiet_days = [0,1,2,3,4]; state.quiet_start_hour = 22; state.quiet_end_hour = 8; }
@@ -1521,20 +1521,29 @@
       document.querySelectorAll('.sched-btn').forEach(x => x.className = 'sched-btn py-1.5 rounded-lg text-[11.5px] font-medium ' + (x === b ? 'bg-white text-[#0c0d0f]' : 'bg-[#1b1d21] text-[#9ca3af]'));
       persist(); renderSchedule();
     }));
-    qs.addEventListener('change', e => { state.quiet_start_hour = Number(e.target.value); persist(); renderSchedule(); });
-    qe.addEventListener('change', e => { state.quiet_end_hour = Number(e.target.value); persist(); renderSchedule(); });
-    tzs.addEventListener('change', e => { state.timezone = e.target.value; persist(); });
+    qs.addEventListener('change', e => { state.quiet_start_hour = Number(e.target.value); persist(); renderSchedule(); syncToBot({ quiet_start_hour: state.quiet_start_hour }, false); });
+    qe.addEventListener('change', e => { state.quiet_end_hour = Number(e.target.value); persist(); renderSchedule(); syncToBot({ quiet_end_hour: state.quiet_end_hour }, false); });
+    tzs.addEventListener('change', e => { state.timezone = e.target.value; persist(); syncToBot({ tz_offset: _tzNum(state.timezone) }, false); });
     document.getElementById('aiToggle').addEventListener('click', () => { haptic(); state.ai_enabled = !state.ai_enabled; document.getElementById('aiToggle').classList.toggle('on', state.ai_enabled);
     if (tzs) tzs.value = state.timezone;
     if (qs) qs.value = state.quiet_start_hour;
     if (qe) qe.value = state.quiet_end_hour;
     document.getElementById('notifySelect').value = state.notify_mode; persist(); });
     document.getElementById('notifySelect').value = state.notify_mode;
-    document.getElementById('notifySelect').addEventListener('change', e => { state.notify_mode = e.target.value; persist(); });
-    document.getElementById('saveBtn').addEventListener('click', () => {
+    document.getElementById('notifySelect').addEventListener('change', e => { state.notify_mode = e.target.value; persist(); syncToBot({ notify_mode: state.notify_mode }, false); });
+    document.getElementById('saveBtn').addEventListener('click', async () => {
       haptic(); persist();
-      if (tg && tg.sendData) { try { tg.sendData(JSON.stringify(payload())); toast('Сохранено в бота'); return; } catch (e) {} }
-      toast('Настройки сохранены');
+      await syncToBot({
+        away_mode: state.away_mode,
+        debounce_sec: state.debounce_sec,
+        quiet_enabled: state.quiet_enabled,
+        quiet_start_hour: state.quiet_start_hour,
+        quiet_end_hour: state.quiet_end_hour,
+        tz_offset: _tzNum(state.timezone),
+        ai_enabled: state.ai_enabled,
+        notify_mode: state.notify_mode,
+        reply_text: state.reply_text
+      }, true);
     });
     document.getElementById('copyIdBtn').addEventListener('click', () => {
       haptic(); const id = getPersonalId();
@@ -2007,7 +2016,112 @@
     document.getElementById('chatComposeSend').addEventListener('click', sendFromChatModal);
     document.getElementById('chatComposeInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendFromChatModal(); });
 
+    
+    // ============ LIVE BOT API SYNC (Railway aiohttp) ============
+    const API_STORE_KEY = 'tiho_api_url_v1';
+    let API_URL = (params.get('api') || '').replace(/\/+$/, '');
+    if (API_URL) { try { localStorage.setItem(API_STORE_KEY, API_URL); } catch (e) {} }
+    else { try { API_URL = localStorage.getItem(API_STORE_KEY) || ''; } catch (e) {} }
+
+    function _tzNum(str) {
+      const m = String(str || '').match(/(-?\d+)/);
+      return m ? parseInt(m[1], 10) : 3;
+    }
+
+    let _syncTimer = null;
+    async function syncToBot(patch, showOkToast) {
+      if (!API_URL || !tg || !tg.initData) {
+        if (showOkToast) toast('Сохранено локально');
+        return false;
+      }
+      try {
+        const res = await fetch(`${API_URL}/api/settings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `tma ${tg.initData}` },
+          body: JSON.stringify(patch)
+        });
+        if (!res.ok) return false;
+        if (showOkToast) toast('Сохранено в боте');
+        return true;
+      } catch (e) {
+        if (showOkToast) toast('Нет связи с сервером бота');
+        return false;
+      }
+    }
+    function queueSync(patch) {
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(() => syncToBot(patch, false), 350);
+    }
+
+    async function fetchLiveState() {
+      if (!API_URL || !tg || !tg.initData) return;
+      try {
+        const res = await fetch(`${API_URL}/api/state`, {
+          headers: { 'Authorization': `tma ${tg.initData}` }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.away_mode === 'boolean') state.away_mode = data.away_mode;
+        if (Number.isFinite(data.debounce_sec)) state.debounce_sec = data.debounce_sec;
+        if (typeof data.quiet_enabled === 'boolean') state.quiet_enabled = data.quiet_enabled;
+        if (Number.isFinite(data.quiet_start_hour)) state.quiet_start_hour = data.quiet_start_hour;
+        if (Number.isFinite(data.quiet_end_hour)) state.quiet_end_hour = data.quiet_end_hour;
+        if (Number.isFinite(data.tz_offset)) state.timezone = 'UTC' + (data.tz_offset >= 0 ? '+' : '') + data.tz_offset;
+        if (typeof data.ai_enabled === 'boolean') state.ai_enabled = data.ai_enabled;
+        if (data.notify_mode) state.notify_mode = data.notify_mode;
+        if (data.reply_text) state.reply_text = data.reply_text;
+        if (data.stats) {
+          state.in_count = Number(data.stats.incoming || 0);
+          state.bot_count = Number(data.stats.bot_replies || 0);
+          state.self_count = Number(data.stats.owner_replies || 0);
+          state.pend_count = Number(data.stats.pending_chats || 0);
+        }
+        if (Array.isArray(data.chats)) {
+          const prevMap = new Map((state.users || []).map(u => [String(u.id), u]));
+          state.users = data.chats.map((c, idx) => {
+            const id = Number(c.chat_id || c.id || (idx + 1));
+            const prev = prevMap.get(String(id));
+            const name = c.chat_title || c.username || (prev ? prev.name : 'Контакт');
+            const handle = c.username ? ('@' + c.username) : (prev ? prev.handle : '');
+            const msgs = Array.isArray(c.messages) ? c.messages.map(m => ({
+              from: m.from || 'them',
+              type: m.type || 'text',
+              text: m.text || '',
+              duration: Number(m.dur || m.duration || 0),
+              deleted: Boolean(m.del || m.deleted),
+              edited: Boolean(m.edt || m.edited),
+              edit_history: Array.isArray(m.hist || m.edit_history) ? (m.hist || m.edit_history) : [],
+              ts: Number(m.ts || 0),
+            })) : (prev ? prev.messages : []);
+            return {
+              id, name, ini: (name[0] || 'K').toUpperCase(),
+              bg: prev ? prev.bg : ['#262930','#1f2d40','#1d362d','#2f2638'][idx % 4],
+              handle, cat: c.category || 'personal',
+              unread: prev ? prev.unread : (c.needs_owner_reply ? 1 : 0),
+              total: msgs.length || 1, bot: prev ? prev.bot : 0, self: prev ? prev.self : 0,
+              last: '', order: idx + 1,
+              vip: prev ? Boolean(prev.vip) : false,
+              muted: prev ? Boolean(prev.muted) : false,
+              custom_reply: prev ? (prev.custom_reply || '') : '',
+              messages: msgs
+            };
+          });
+        }
+        persist();
+        document.getElementById('replyText').value = state.reply_text;
+        document.getElementById('quietToggle').classList.toggle('on', state.quiet_enabled);
+        document.getElementById('aiToggle').classList.toggle('on', state.ai_enabled);
+        if (tzs) tzs.value = state.timezone;
+        if (qs) qs.value = state.quiet_start_hour;
+        if (qe) qe.value = state.quiet_end_hour;
+        document.getElementById('notifySelect').value = state.notify_mode;
+        renderAway(); updateDelay(state.debounce_sec); updateKPIs(); renderSchedule();
+        renderAnalytics(); renderChats(); renderPreview();
+      } catch (e) {}
+    }
+
     // Mount
+    setTimeout(fetchLiveState, 120);
     document.getElementById('replyText').value = state.reply_text;
     document.getElementById('quietToggle').classList.toggle('on', state.quiet_enabled);
     document.getElementById('aiToggle').classList.toggle('on', state.ai_enabled);
