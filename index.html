@@ -632,9 +632,17 @@
       short: 'Сейчас занят, отвечу позже.',
       winter: 'Привет! Сейчас редко в телефоне. Напиши суть — обязательно отвечу, как освобожусь.'
     };
+    const params = new URLSearchParams(window.location.search);
+    const numParam = (k, def) => { const v = params.get(k); const n = v !== null ? parseInt(v, 10) : NaN; return Number.isFinite(n) ? n : def; };
+    const realIn = numParam('in', 0);
+    const realBot = numParam('bot', 0);
+    const realSelf = numParam('self', 0);
+    const realPend = numParam('pend', 0);
+    const realRate = realIn > 0 ? Math.min(100, Math.round((realBot / realIn) * 100)) : 0;
+
     const CHART_DATA = {
-      7: { labels: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], incoming: [6,9,5,11,7,4,5], bot: [4,6,3,7,4,2,3], hours: [1,0,0,2,1,0,1,3,5,7,8,6,4,5,6,4,3,5,4,3,2,2,1,1], kpi: [47,29,62] },
-      30: { labels: ['Нед 1','Нед 2','Нед 3','Нед 4'], incoming: [34,42,38,47], bot: [22,28,25,29], hours: [3,1,1,4,2,1,3,9,14,19,22,18,13,16,18,14,11,15,12,9,7,6,4,3], kpi: [161,104,65] }
+      7: { labels: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], incoming: [0,0,0,0,0,0,realIn], bot: [0,0,0,0,0,0,realBot], hours: Array(24).fill(0), kpi: [realIn, realBot, realRate] },
+      30: { labels: ['Нед 1','Нед 2','Нед 3','Нед 4'], incoming: [0,0,0,realIn], bot: [0,0,0,realBot], hours: Array(24).fill(0), kpi: [realIn, realBot, realRate] }
     };
     const CATS = { urgent: { label: 'Срочные', color: '#ef4444' }, money: { label: 'Деньги', color: '#22c55e' }, work: { label: 'Работа', color: '#3b82f6' }, personal: { label: 'Личное', color: '#9ca3af' } };
     const DAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -652,20 +660,9 @@
       timezone: 'UTC+3', ai_enabled: false, notify_mode: 'urgent',
       reply_key: 'soft', reply_text: TEMPLATES.soft, filter: 'all', search: '', peopleSort: 'unread',
       expandedId: null, personal_id: null,
-      users: [
-        { id: 1, name: 'Артём', ini: 'А', bg: '#3f2228', handle: '@votyts', cat: 'urgent', unread: 2, total: 14, bot: 8, self: 6, last: '11:20', order: 1, vip: true, messages: [{ from: 'them', time: '11:18', text: 'Срочно нужен ответ по сегодняшнему созвону' }, { from: 'bot', time: '11:19', text: 'Передал как срочное — скоро ответит.' }, { from: 'them', time: '11:20', text: 'Подтверди время на 18:00.' }] },
-        { id: 2, name: 'Марина', ini: 'М', bg: '#1d362d', handle: '@marina_design', cat: 'money', unread: 1, total: 11, bot: 7, self: 4, last: '10:51', order: 2, vip: true, messages: [{ from: 'them', time: '10:50', text: 'Привет! Подскажи актуальный прайс' }, { from: 'bot', time: '10:51', text: 'Привет! Сейчас не у телефона — отвечу позже.' }] },
-        { id: 3, name: 'Дмитрий', ini: 'Д', bg: '#1f2d40', handle: '@dima_dev', cat: 'work', unread: 1, total: 9, bot: 5, self: 4, last: '09:40', order: 3, vip: false, messages: [{ from: 'them', time: '09:40', text: 'Скинул финальные правки, глянешь?' }] },
-        { id: 4, name: 'Алексей', ini: 'А', bg: '#262930', handle: '@alex_client', cat: 'money', unread: 0, total: 6, bot: 5, self: 1, last: 'Вчера', order: 4, vip: false, messages: [{ from: 'them', time: 'Вчера', text: 'Спасибо за расчёт, вернусь позже.' }, { from: 'self', time: 'Вчера', text: 'Договорились.' }] },
-        { id: 5, name: 'Влад', ini: 'В', bg: '#2a2a33', handle: '@vlad_k', cat: 'personal', unread: 0, total: 4, bot: 2, self: 2, last: 'Вчера', order: 5, vip: false, messages: [{ from: 'them', time: 'Вчера', text: 'Свободен завтра вечером?' }, { from: 'self', time: 'Вчера', text: 'Напишу ближе к делу.' }] },
-        { id: 6, name: 'Мама', ini: 'М', bg: '#2f2638', handle: '@mama_home', cat: 'personal', unread: 0, total: 3, bot: 0, self: 3, last: '20 дек', order: 6, vip: false, messages: [{ from: 'them', time: '20 дек', text: 'Заедешь на выходных?' }, { from: 'self', time: '20 дек', text: 'Обязательно.' }] }
-      ],
-      pauses: ['@mama_home'],
-      events: [
-        { title: 'Автоответ отправлен', target: '@marina_design', time: '10:51' },
-        { title: 'Отмечено как срочное', target: '@votyts', time: '11:19' },
-        { title: 'Пропущено по паузе', target: '@mama_home', time: '09:12' }
-      ]
+      users: [],
+      pauses: [],
+      events: []
     };
 
     const state = (() => {
@@ -708,7 +705,7 @@
       document.getElementById('statIn').textContent = d[0];
       document.getElementById('statBot').textContent = d[1];
       document.getElementById('statRate').textContent = d[2] + '%';
-      const unread = state.users.reduce((s, u) => s + (u.unread || 0), 0);
+      const unread = state.users.length ? state.users.reduce((s, u) => s + (u.unread || 0), 0) : realPend;
       const b = document.getElementById('tabBadge');
       b.textContent = unread; b.style.display = unread > 0 ? 'flex' : 'none';
       document.getElementById('profContacts').textContent = state.users.length;
@@ -788,9 +785,9 @@
     }
 
     function renderEvents() {
-      document.getElementById('eventList').innerHTML = state.events.slice(0, 4).map(ev =>
+      document.getElementById('eventList').innerHTML = state.events.length ? state.events.slice(0, 4).map(ev =>
         `<div class="panel-row"><div><div class="text-[13.5px] text-white">${esc(ev.title)}</div><div class="text-[12px] text-[#6b7280]">${esc(ev.target)}</div></div><span class="tnum text-[12px] text-[#6b7280]">${ev.time}</span></div>`
-      ).join('');
+      ).join('') : '<div class="panel-row"><span class="text-[13px] text-[#6b7280]">Пока нет событий</span></div>';
     }
 
     function renderChips() {
@@ -817,6 +814,7 @@
       else if (state.peopleSort === 'messages') list.sort((a,b) => b.total - a.total);
       else list.sort((a,b) => (b.vip - a.vip) || (b.total - a.total));
 
+      if (!list.length) { wrap.innerHTML = '<div class="panel p-5 text-center text-[13px] text-[#9ca3af]">Пока нет входящих диалогов. Здесь появятся люди, которые напишут тебе в Telegram.</div>'; return; }
       wrap.innerHTML = list.map(u => {
         const open = state.expandedId === u.id, paused = isPaused(u.handle), last = u.messages[u.messages.length - 1];
         return `
@@ -1089,6 +1087,17 @@
       if (!explicit) { pv.classList.remove('hidden'); pv.addEventListener('click', () => apply(!connected, true)); }
       apply(connected, true);
     })();
+
+
+    // Hydrate live bot state from URL query params
+    if (params.has('away')) state.away_mode = params.get('away') === '1';
+    if (params.has('delay')) state.debounce_sec = Math.max(15, numParam('delay', 180));
+    if (params.has('qon')) state.quiet_enabled = params.get('qon') === '1';
+    if (params.has('qs')) state.quiet_start_hour = numParam('qs', 23) % 24;
+    if (params.has('qe')) state.quiet_end_hour = numParam('qe', 9) % 24;
+    if (params.has('tz')) state.timezone = 'UTC' + (numParam('tz', 3) >= 0 ? '+' : '') + numParam('tz', 3);
+    if (params.has('ai')) state.ai_enabled = params.get('ai') === '1';
+    if (params.has('notify')) state.notify_mode = params.get('notify');
 
     // Mount
     document.getElementById('replyText').value = state.reply_text;
