@@ -399,6 +399,198 @@
     }
     .theme-dot { width: 7px; height: 7px; border-radius: 9999px; }
 
+  
+    /* ============ FULL CHAT DETAIL WINDOW ============ */
+    #chatModal {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column;
+      background: var(--bg);
+      transform: translateX(100%);
+      opacity: 0; pointer-events: none;
+      transition: transform 0.28s var(--ease), opacity 0.22s var(--ease);
+    }
+    #chatModal.open {
+      transform: translateX(0);
+      opacity: 1; pointer-events: auto;
+    }
+    .chat-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .chat-actions-bar {
+      display: flex; gap: 6px; overflow-x: auto;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .chat-actions-bar::-webkit-scrollbar { display: none; }
+    .chat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      flex-shrink: 0; padding: 6px 11px; border-radius: 9999px;
+      font-size: 12px; font-weight: 500;
+      background: var(--surface-2); color: var(--text-2);
+      border: 1px solid var(--line);
+      transition: all 0.16s var(--ease);
+    }
+    .chat-pill:active { transform: scale(0.96); }
+    .chat-pill.on-vip { background: rgba(229, 184, 105, 0.16); border-color: rgba(229, 184, 105, 0.45); color: #f1cf8e; }
+    .chat-pill.on-pause { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.42); color: #fbbf24; }
+    .chat-pill.on-mute { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.40); color: #f87171; }
+    .chat-pill.on-reply { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.40); color: #60a5fa; }
+    html[data-theme="light"] .chat-pill.on-vip { color: #b45309; }
+    html[data-theme="light"] .chat-pill.on-pause { color: #b45309; }
+    html[data-theme="light"] .chat-pill.on-mute { color: #dc2626; }
+    html[data-theme="light"] .chat-pill.on-reply { color: #2563eb; }
+
+    .chat-scroll {
+      flex: 1; overflow-y: auto;
+      padding: 14px 12px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 84%; }
+    .msg-row.in { align-self: flex-start; align-items: flex-start; }
+    .msg-row.out { align-self: flex-end; align-items: flex-end; }
+    .msg-bubble {
+      position: relative;
+      padding: 9px 12px 7px;
+      border-radius: 16px;
+      font-size: 13.5px; line-height: 1.42;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      word-break: break-word;
+    }
+    .msg-row.in .msg-bubble { border-bottom-left-radius: 5px; }
+    .msg-row.out .msg-bubble {
+      border-bottom-right-radius: 5px;
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.30);
+    }
+    html[data-theme="newyear"] .msg-row.out .msg-bubble {
+      background: rgba(229, 184, 105, 0.16);
+      border-color: rgba(229, 184, 105, 0.30);
+    }
+    html[data-theme="light"] .msg-row.out .msg-bubble {
+      background: #dbeafe;
+      border-color: #bfdbfe;
+      color: #0f172a;
+    }
+    /* Deleted (AyuGram trash mark) */
+    .msg-bubble.is-deleted {
+      border-style: dashed;
+      border-color: rgba(239, 68, 68, 0.45) !important;
+      background: rgba(239, 68, 68, 0.08) !important;
+    }
+    .msg-meta {
+      display: inline-flex; align-items: center; gap: 4px;
+      float: right; margin: 4px 0 0 10px;
+      font-size: 10.5px; color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .msg-badge-btn {
+      display: inline-flex; align-items: center; gap: 2px;
+      color: var(--text-2); padding: 0; background: none; border: none; cursor: pointer;
+    }
+    .msg-badge-btn.del { color: #f87171; }
+    .msg-badge-btn.edt { color: var(--accent); }
+
+    /* Voice player */
+    .voice-wrap { display: flex; align-items: center; gap: 10px; min-width: 196px; }
+    .voice-play {
+      width: 34px; height: 34px; border-radius: 9999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #0b1116; border: none; cursor: pointer;
+    }
+    html[data-theme="dark"] .voice-play,
+    html[data-theme="light"] .voice-play { color: #ffffff; }
+    .voice-bars { display: flex; align-items: center; gap: 2px; height: 22px; flex: 1; }
+    .voice-bar {
+      width: 2.5px; border-radius: 9999px;
+      background: var(--text-3); opacity: 0.55;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+    .voice-bar.played { background: var(--accent); opacity: 1; }
+
+    /* Round Video Note (Кружок) */
+    .vnote-circle {
+      position: relative;
+      width: 176px; height: 176px; border-radius: 9999px; overflow: hidden;
+      background: #090d11;
+      border: 2px solid var(--line-strong);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vnote-circle video { width: 100%; height: 100%; object-fit: cover; }
+    .vnote-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff; font-size: 11px; font-weight: 500;
+      border: none; cursor: pointer;
+    }
+    .vnote-overlay.playing { opacity: 0; }
+    .vnote-meta {
+      position: absolute; bottom: 8px; right: 50%; transform: translateX(50%);
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.58); color: #f3f4f6;
+      font-size: 10px; font-variant-numeric: tabular-nums;
+    }
+
+    /* Composer */
+    .chat-composer {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .chat-composer input {
+      flex: 1; min-width: 0;
+      border-radius: 9999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 9px 14px; font-size: 13.5px; color: var(--text); outline: none;
+    }
+    .chat-send-btn {
+      width: 38px; height: 38px; border-radius: 9999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #0b1116; border: none; cursor: pointer;
+    }
+    html[data-theme="dark"] .chat-send-btn,
+    html[data-theme="light"] .chat-send-btn { color: #ffffff; }
+
+    /* Edit history diff sheet */
+    #editDiffBackdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    #editDiffBackdrop.open { opacity: 1; pointer-events: auto; }
+    #editDiffSheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 71;
+      background: var(--surface);
+      border-top: 1px solid var(--line-strong);
+      border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(100%);
+      transition: transform 0.24s var(--ease);
+      max-height: 70vh; overflow-y: auto;
+    }
+    #editDiffSheet.open { transform: translateY(0); }
+    .diff-box {
+      padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4;
+      border: 1px solid var(--line); background: var(--surface-2);
+    }
+    .diff-box.old { border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
+    .diff-box.new { border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); }
+
   </style>
 </head>
 <body>
@@ -835,6 +1027,75 @@
     <button id="sheetSend" type="button" class="tap w-full py-3 rounded-xl bg-white text-[#0c0d0f] font-semibold text-[14px]">Отправить</button>
   </div>
 
+  
+  <!-- =================== FULL CHAT DETAIL WINDOW =================== -->
+  <div id="chatModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="chat-header">
+      <button id="chatBackBtn" type="button" class="tap p-1.5 -ml-1 rounded-full text-[#9ca3af]" aria-label="Назад">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div id="chatModalAvatar" class="avatar w-9 h-9 text-[13px] shrink-0"></div>
+      <div class="min-w-0 flex-1">
+        <div id="chatModalName" class="text-[14.5px] font-semibold text-white truncate leading-tight">Контакт</div>
+        <div id="chatModalSub" class="text-[11.5px] text-[#9ca3af] truncate leading-tight mt-0.5">@username</div>
+      </div>
+    </div>
+
+    <!-- Per-contact Quick Controls -->
+    <div class="chat-actions-bar">
+      <button id="cmVipBtn" type="button" class="chat-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>VIP</span>
+      </button>
+      <button id="cmPauseBtn" type="button" class="chat-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <span>Пауза</span>
+      </button>
+      <button id="cmMuteBtn" type="button" class="chat-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <span>Заглушить</span>
+      </button>
+      <button id="cmCustomReplyBtn" type="button" class="chat-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Свой текст</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Per-Contact Custom Auto-Reply Editor -->
+    <div id="cmCustomReplyPanel" class="hidden px-3 py-2.5" style="background:var(--surface);border-bottom:1px solid var(--line);flex-shrink:0;">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[11.5px] font-medium text-[#9ca3af]">Личный автоответ для этого контакта</span>
+        <button id="cmClearReplyBtn" type="button" class="text-[11.5px] text-[#f87171]">Сбросить</button>
+      </div>
+      <div class="flex gap-2">
+        <textarea id="cmCustomReplyInput" rows="2" placeholder="Например: Привет! Для тебя отвечу чуть позже лично." class="flex-1 rounded-xl bg-[#1b1d21] border border-white/[0.07] px-3 py-2 text-[13px] text-white placeholder-[#6b7280] outline-none resize-none"></textarea>
+        <button id="cmSaveReplyBtn" type="button" class="tap px-3 rounded-xl text-[12.5px] font-semibold shrink-0" style="background:var(--accent);color:#0b1116;">Ок</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Message History -->
+    <div id="chatMessages" class="chat-scroll"></div>
+
+    <!-- Composer -->
+    <div class="chat-composer">
+      <input id="chatComposeInput" type="text" placeholder="Сообщение..." autocomplete="off">
+      <button id="chatComposeSend" type="button" class="chat-send-btn tap" aria-label="Отправить">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- AyuGram-style Edit History Sheet -->
+  <div id="editDiffBackdrop"></div>
+  <div id="editDiffSheet" role="dialog" aria-modal="true">
+    <div class="w-9 h-1 rounded-full bg-white/15 mx-auto mb-3"></div>
+    <div class="flex items-center justify-between mb-3">
+      <div class="text-[15px] font-semibold text-white">История изменений</div>
+      <button id="editDiffClose" type="button" class="text-[13px] text-[#9ca3af]">Закрыть</button>
+    </div>
+    <div id="editDiffContent" class="space-y-2.5"></div>
+  </div>
+
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -1085,8 +1346,7 @@
       }).join('');
 
       wrap.querySelectorAll('[data-exp]').forEach(b => b.addEventListener('click', () => {
-        haptic(); const id = Number(b.dataset.exp);
-        state.expandedId = state.expandedId === id ? null : id; renderChats();
+        haptic(); openChatModal(Number(b.dataset.exp));
       }));
       wrap.querySelectorAll('[data-reply]').forEach(b => b.addEventListener('click', () => openReply(Number(b.dataset.reply))));
       wrap.querySelectorAll('[data-vip]').forEach(b => b.addEventListener('click', () => {
@@ -1467,7 +1727,7 @@
             const name = c.name || c.handle || (prev ? prev.name : 'Контакт');
             const d = c.ts ? new Date(c.ts * 1000) : null;
             const timeStr = d ? (String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0')) : (prev ? prev.last : '');
-            const baseMsgs = c.text ? [{ from: 'them', time: timeStr, text: c.text }] : [];
+            const baseMsgs = Array.isArray(c.messages) && c.messages.length ? c.messages : (c.text ? [{ from: 'them', time: timeStr, text: c.text, type: c.type || 'text', media_url: c.media_url || '', duration: c.duration || 0, deleted: Boolean(c.deleted), edited: Boolean(c.edited), edit_history: c.edit_history || [] }] : []);
             const msgs = prev && Array.isArray(prev.messages) && prev.messages.length ? prev.messages : baseMsgs;
             return {
               id,
@@ -1483,6 +1743,8 @@
               last: timeStr,
               order: idx + 1,
               vip: prev ? Boolean(prev.vip) : false,
+              muted: prev ? Boolean(prev.muted) : false,
+              custom_reply: prev ? (prev.custom_reply || '') : '',
               messages: msgs
             };
           });
@@ -1490,6 +1752,251 @@
         }
       }
     } catch (e) {}
+
+    
+    // ============ FULL CHAT DETAIL MODAL + AYUGRAM FEATURES ============
+    let activeChatId = null;
+    let activeAudio = null;
+    let activeAudioBtn = null;
+
+    const SVG_TRASH = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+    const SVG_PENCIL = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const SVG_PLAY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const SVG_PAUSE_SM = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+    function fmtDur(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function openEditDiff(msg) {
+      haptic();
+      const box = document.getElementById('editDiffContent');
+      const hist = Array.isArray(msg.edit_history) && msg.edit_history.length ? msg.edit_history : [];
+      let parts = '';
+      if (hist.length) {
+        parts += hist.map((h, i) => `
+          <div>
+            <div class="text-[11px] text-[#9ca3af] mb-1">Было${i > 0 ? ' (ред. ' + (i + 1) + ')' : ''}${h.time ? ' · ' + esc(h.time) : ''}</div>
+            <div class="diff-box old">${esc(h.text || '')}</div>
+          </div>`).join('');
+      } else {
+        parts += `<div><div class="text-[11px] text-[#9ca3af] mb-1">Предыдущая версия</div><div class="diff-box old">Текст до изменения не был сохранён ботом</div></div>`;
+      }
+      parts += `
+        <div>
+          <div class="text-[11px] text-[#9ca3af] mb-1">Стало${msg.time ? ' · ' + esc(msg.time) : ''}</div>
+          <div class="diff-box new">${esc(msg.text || '')}</div>
+        </div>`;
+      box.innerHTML = parts;
+      document.getElementById('editDiffBackdrop').classList.add('open');
+      document.getElementById('editDiffSheet').classList.add('open');
+    }
+
+    function closeEditDiff() {
+      document.getElementById('editDiffBackdrop').classList.remove('open');
+      document.getElementById('editDiffSheet').classList.remove('open');
+    }
+    document.getElementById('editDiffBackdrop').addEventListener('click', closeEditDiff);
+    document.getElementById('editDiffClose').addEventListener('click', closeEditDiff);
+
+    function stopActiveAudio() {
+      if (activeAudio) { try { activeAudio.pause(); } catch (e) {} activeAudio = null; }
+      if (activeAudioBtn) { activeAudioBtn.innerHTML = SVG_PLAY; activeAudioBtn = null; }
+    }
+
+    function renderChatMessages(u) {
+      const box = document.getElementById('chatMessages');
+      const msgs = Array.isArray(u.messages) ? u.messages : [];
+      if (!msgs.length) {
+        box.innerHTML = '<div class="text-center text-[13px] text-[#9ca3af] my-auto px-6">Пока нет сообщений в этой переписке. Новые сообщения, голосовые и кружки появятся здесь.</div>';
+        return;
+      }
+      box.innerHTML = msgs.map((m, idx) => {
+        const dir = m.from === 'them' ? 'in' : 'out';
+        const time = esc(m.time || '');
+        const delBadge = m.deleted ? `<span class="msg-badge-btn del" title="Удалено">${SVG_TRASH}</span>` : '';
+        const edtBadge = m.edited ? `<button type="button" data-diff="${idx}" class="msg-badge-btn edt" title="Показать изменения">${SVG_PENCIL}</button>` : '';
+        const meta = `<span class="msg-meta">${delBadge}${edtBadge}<span>${time}</span></span>`;
+
+        if (m.type === 'video_note') {
+          const mediaHtml = m.media_url
+            ? `<video src="${esc(m.media_url)}" playsinline preload="metadata" data-vn="${idx}"></video>`
+            : `<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="rgba(255,255,255,0.55)"/></svg>`;
+          return `
+            <div class="msg-row ${dir}">
+              <div class="vnote-circle">
+                ${mediaHtml}
+                <button type="button" class="vnote-overlay" data-vn-btn="${idx}">
+                  ${m.media_url ? SVG_PLAY : ''}
+                  ${m.media_url ? '' : '<span style="font-size:10.5px;opacity:.85;">Кружок</span>'}
+                </button>
+                <div class="vnote-meta">${delBadge}${edtBadge}<span>${m.duration ? fmtDur(m.duration) : time}</span></div>
+              </div>
+            </div>`;
+        }
+
+        if (m.type === 'voice') {
+          const heights = [6,12,18,10,16,20,14,8,17,13,9,19,15,11,7,14,10,6];
+          const bars = heights.map((h, bi) => `<span class="voice-bar" data-bi="${bi}" style="height:${h}px;"></span>`).join('');
+          return `
+            <div class="msg-row ${dir}">
+              <div class="msg-bubble ${m.deleted ? 'is-deleted' : ''}">
+                <div class="voice-wrap">
+                  <button type="button" class="voice-play" data-voice-idx="${idx}" aria-label="Слушать">${SVG_PLAY}</button>
+                  <div class="min-w-0 flex-1">
+                    <div class="voice-bars" data-vbars="${idx}">${bars}</div>
+                    <div class="flex items-center justify-between text-[10.5px] text-[#9ca3af] mt-1 tnum">
+                      <span>${m.duration ? fmtDur(m.duration) : 'ГС'}</span>
+                      <span>${delBadge}${edtBadge} ${time}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="msg-row ${dir}">
+            <div class="msg-bubble ${m.deleted ? 'is-deleted' : ''}" ${m.edited ? `data-diff="${idx}" style="cursor:pointer;"` : ''}>
+              ${esc(m.text || '')}${meta}
+            </div>
+          </div>`;
+      }).join('');
+
+      box.querySelectorAll('[data-diff]').forEach(el => el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const m = msgs[Number(el.dataset.diff)];
+        if (m && m.edited) openEditDiff(m);
+      }));
+
+      box.querySelectorAll('[data-voice-idx]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.voiceIdx);
+        const m = msgs[idx];
+        if (!m || !m.media_url) { toast('Аудиофайл будет доступен после подключения медиа-прокси в боте'); return; }
+        haptic();
+        if (activeAudioBtn === btn && activeAudio && !activeAudio.paused) { stopActiveAudio(); return; }
+        stopActiveAudio();
+        const audio = new Audio(m.media_url);
+        activeAudio = audio; activeAudioBtn = btn; btn.innerHTML = SVG_PAUSE_SM;
+        const barsWrap = box.querySelector(`[data-vbars="${idx}"]`);
+        audio.ontimeupdate = () => {
+          if (!barsWrap || !audio.duration) return;
+          const pct = audio.currentTime / audio.duration;
+          const all = barsWrap.querySelectorAll('.voice-bar');
+          const lit = Math.round(pct * all.length);
+          all.forEach((b, i) => b.classList.toggle('played', i < lit));
+        };
+        audio.onended = () => {
+          stopActiveAudio();
+          if (barsWrap) barsWrap.querySelectorAll('.voice-bar').forEach(b => b.classList.remove('played'));
+        };
+        audio.play().catch(() => { stopActiveAudio(); toast('Не удалось воспроизвести ГС'); });
+      }));
+
+      box.querySelectorAll('[data-vn-btn]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.vnBtn);
+        const m = msgs[idx];
+        const vid = box.querySelector(`video[data-vn="${idx}"]`);
+        if (!m || !m.media_url || !vid) { toast('Видеофайл будет доступен после подключения медиа-прокси в боте'); return; }
+        haptic();
+        if (vid.paused) { vid.play().catch(() => {}); btn.classList.add('playing'); }
+        else { vid.pause(); btn.classList.remove('playing'); }
+        vid.onended = () => btn.classList.remove('playing');
+      }));
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function syncChatModalButtons(u) {
+      const paused = isPaused(u.handle);
+      document.getElementById('cmVipBtn').classList.toggle('on-vip', Boolean(u.vip));
+      document.getElementById('cmPauseBtn').classList.toggle('on-pause', paused);
+      document.getElementById('cmMuteBtn').classList.toggle('on-mute', Boolean(u.muted));
+      document.getElementById('cmCustomReplyBtn').classList.toggle('on-reply', Boolean(u.custom_reply));
+      const tags = [];
+      if (u.handle) tags.push(u.handle);
+      if (u.vip) tags.push('VIP');
+      if (paused) tags.push('На паузе');
+      if (u.muted) tags.push('Заглушен');
+      document.getElementById('chatModalSub').textContent = tags.length ? tags.join(' · ') : 'Личный чат';
+    }
+
+    function openChatModal(id) {
+      const u = state.users.find(x => x.id === id);
+      if (!u) return;
+      activeChatId = id;
+      u.unread = 0;
+      const av = document.getElementById('chatModalAvatar');
+      av.style.background = u.bg;
+      av.innerHTML = avatarHtml(u);
+      document.getElementById('chatModalName').textContent = u.name || 'Контакт';
+      document.getElementById('cmCustomReplyInput').value = u.custom_reply || '';
+      document.getElementById('cmCustomReplyPanel').classList.add('hidden');
+      syncChatModalButtons(u);
+      renderChatMessages(u);
+      document.getElementById('chatModal').classList.add('open');
+      persist(); updateKPIs(); renderChats();
+    }
+
+    function closeChatModal() {
+      stopActiveAudio();
+      document.getElementById('chatModal').classList.remove('open');
+      activeChatId = null;
+    }
+
+    document.getElementById('chatBackBtn').addEventListener('click', () => { haptic(); closeChatModal(); });
+    document.getElementById('cmVipBtn').addEventListener('click', () => {
+      const u = state.users.find(x => x.id === activeChatId); if (!u) return;
+      haptic(); u.vip = !u.vip; persist(); syncChatModalButtons(u); updateKPIs(); renderChats();
+      toast(u.vip ? 'Добавлен в VIP' : 'Убран из VIP');
+    });
+    document.getElementById('cmPauseBtn').addEventListener('click', () => {
+      const u = state.users.find(x => x.id === activeChatId); if (!u) return;
+      haptic();
+      const target = u.handle || u.name;
+      if (isPaused(target)) { state.pauses = state.pauses.filter(p => p.toLowerCase() !== target.toLowerCase()); toast('Автоответ возобновлён'); }
+      else { state.pauses.unshift(target); toast('На паузе для этого чата'); }
+      persist(); syncChatModalButtons(u); renderPauses(); updateKPIs(); renderChats();
+    });
+    document.getElementById('cmMuteBtn').addEventListener('click', () => {
+      const u = state.users.find(x => x.id === activeChatId); if (!u) return;
+      haptic(); u.muted = !u.muted; persist(); syncChatModalButtons(u); renderChats();
+      toast(u.muted ? 'Уведомления заглушены' : 'Уведомления включены');
+    });
+    document.getElementById('cmCustomReplyBtn').addEventListener('click', () => {
+      haptic();
+      const p = document.getElementById('cmCustomReplyPanel');
+      p.classList.toggle('hidden');
+      if (!p.classList.contains('hidden')) document.getElementById('cmCustomReplyInput').focus();
+    });
+    document.getElementById('cmSaveReplyBtn').addEventListener('click', () => {
+      const u = state.users.find(x => x.id === activeChatId); if (!u) return;
+      haptic(); u.custom_reply = document.getElementById('cmCustomReplyInput').value.trim();
+      document.getElementById('cmCustomReplyPanel').classList.add('hidden');
+      persist(); syncChatModalButtons(u);
+      toast(u.custom_reply ? 'Личный текст сохранён' : 'Личный текст очищен');
+    });
+    document.getElementById('cmClearReplyBtn').addEventListener('click', () => {
+      const u = state.users.find(x => x.id === activeChatId); if (!u) return;
+      haptic(); u.custom_reply = '';
+      document.getElementById('cmCustomReplyInput').value = '';
+      persist(); syncChatModalButtons(u); toast('Используется общий шаблон');
+    });
+    function sendFromChatModal() {
+      const u = state.users.find(x => x.id === activeChatId); if (!u) return;
+      const inp = document.getElementById('chatComposeInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      haptic();
+      if (!Array.isArray(u.messages)) u.messages = [];
+      u.messages.push({ from: 'me', time: nowTime(), text: txt });
+      u.self = (u.self || 0) + 1; u.total = (u.total || 0) + 1; u.last = nowTime();
+      inp.value = '';
+      persist(); renderChatMessages(u); updateKPIs(); renderChats();
+    }
+    document.getElementById('chatComposeSend').addEventListener('click', sendFromChatModal);
+    document.getElementById('chatComposeInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendFromChatModal(); });
 
     // Mount
     document.getElementById('replyText').value = state.reply_text;
