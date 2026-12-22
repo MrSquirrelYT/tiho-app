@@ -1064,7 +1064,7 @@
       const p = new URLSearchParams(window.location.search).get('connected');
       const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param ? tg.initDataUnsafe.start_param : '';
       const explicit = p !== null || sp === 'connected' || sp === 'disconnected';
-      let connected = !(p === '0' || sp === 'disconnected');
+      let connected = (p === '1' || sp === 'connected');
       const gate = document.getElementById('connectionGate'), splash = document.getElementById('welcomeSplash');
       const pv = document.getElementById('previewConnToggle'), pl = document.getElementById('previewConnLabel');
       const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -1083,7 +1083,7 @@
       document.getElementById('gateOpenBotBtn').addEventListener('click', () => { if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me/tihomode_bot'); else window.open('https://t.me/tihomode_bot', '_blank'); });
       document.getElementById('gateCheckBtn').addEventListener('click', () => {
         haptic();
-        if (connected || !explicit) { apply(true, true); toast('Подключение подтверждено'); }
+        if (connected) { apply(true, true); toast('Подключение подтверждено'); }
         else toast('Бот пока не подключён');
       });
       if (!explicit) { pv.classList.remove('hidden'); pv.addEventListener('click', () => apply(!connected, true)); }
