@@ -230,9 +230,179 @@
     /* Telegram bubble preview */
     .msg-in { background: #202329; color: #f3f4f6; border-radius: 14px 14px 14px 4px; }
     .msg-out { background: #2563eb; color: #ffffff; border-radius: 14px 14px 4px 14px; }
+  
+    /* ============ THEMES ============ */
+    /* New Year (Midnight Pine & Warm Champagne Gold) */
+    html[data-theme="newyear"] {
+      --bg: #081116;
+      --surface: #0f1b22;
+      --surface-2: #15242e;
+      --surface-3: #1c2f3b;
+      --line: rgba(210, 232, 255, 0.09);
+      --line-strong: rgba(229, 184, 105, 0.28);
+      --text: #f2f6fa;
+      --text-2: #9db0bf;
+      --text-3: #667a8a;
+      --accent: #e5b869;
+      --accent-soft: rgba(229, 184, 105, 0.14);
+      --ice: #7cc4fa;
+      --green: #34d399;
+      --red: #f87171;
+      --amber: #f59e0b;
+    }
+    html[data-theme="newyear"] body {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(124, 196, 250, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 100% 0%, rgba(229, 184, 105, 0.10), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    html[data-theme="newyear"] .panel {
+      background: linear-gradient(180deg, rgba(19, 33, 41, 0.92), rgba(13, 24, 30, 0.95));
+      border-color: var(--line);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    }
+    html[data-theme="newyear"] .tabbar {
+      background: rgba(8, 17, 22, 0.86);
+      border-top-color: rgba(210, 232, 255, 0.09);
+    }
+    html[data-theme="newyear"] .tab-btn.active { color: #e5b869; }
+    html[data-theme="newyear"] .switch.on { background: #d4a44f; }
+    html[data-theme="newyear"] #saveBtn {
+      background: linear-gradient(135deg, #f1cf8e, #d4a44f);
+      color: #0b141a;
+    }
+    html[data-theme="newyear"] .bg-\[\#141518\] { background-color: var(--surface) !important; }
+    html[data-theme="newyear"] .bg-\[\#1b1d21\] { background-color: var(--surface-2) !important; }
+    html[data-theme="newyear"] .bg-\[\#23262b\],
+    html[data-theme="newyear"] .bg-\[\#262930\] { background-color: var(--surface-3) !important; }
+
+    /* Light (Crisp Minimal) */
+    html[data-theme="light"] {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #eef0f4;
+      --surface-3: #e2e6ed;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --text: #111827;
+      --text-2: #4b5563;
+      --text-3: #6b7280;
+      --accent: #2563eb;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+    }
+    html[data-theme="light"] body { background: var(--bg); color: var(--text); }
+    html[data-theme="light"] .panel {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="light"] .panel-row + .panel-row { border-top-color: rgba(15, 23, 42, 0.07); }
+    html[data-theme="light"] .text-white { color: #111827 !important; }
+    html[data-theme="light"] .text-\[\#e5e7eb\] { color: #1f2937 !important; }
+    html[data-theme="light"] .text-\[\#9ca3af\] { color: #4b5563 !important; }
+    html[data-theme="light"] .text-\[\#6b7280\] { color: #6b7280 !important; }
+    html[data-theme="light"] .bg-\[\#141518\] { background-color: #ffffff !important; }
+    html[data-theme="light"] .bg-\[\#1b1d21\] { background-color: #eef0f4 !important; }
+    html[data-theme="light"] .bg-\[\#23262b\],
+    html[data-theme="light"] .bg-\[\#262930\] { background-color: #e2e6ed !important; }
+    html[data-theme="light"] .bg-white { background-color: #111827 !important; color: #ffffff !important; }
+    html[data-theme="light"] .bg-white.text-\[\#0c0d0f\] { background-color: #111827 !important; color: #ffffff !important; }
+    html[data-theme="light"] .border-white\/\[0\.07\],
+    html[data-theme="light"] .border-white\/8,
+    html[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.10) !important; }
+    html[data-theme="light"] .divide-white\/\[0\.07\] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08) !important; }
+    html[data-theme="light"] .switch { background: #cbd5e1; }
+    html[data-theme="light"] .switch.on { background: #2563eb; }
+    html[data-theme="light"] .seg { background: #e8ebf0; border-color: rgba(15, 23, 42, 0.06); }
+    html[data-theme="light"] .seg-thumb { background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
+    html[data-theme="light"] .tabbar {
+      background: rgba(255, 255, 255, 0.90);
+      border-top-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .tab-btn { color: #6b7280; }
+    html[data-theme="light"] .tab-btn.active { color: #2563eb; }
+    html[data-theme="light"] .sheet,
+    html[data-theme="light"] .ac-menu {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #111827;
+    }
+    html[data-theme="light"] input,
+    html[data-theme="light"] textarea,
+    html[data-theme="light"] select { color: #111827 !important; }
+
+    /* Snowfall canvas */
+    #snowCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    html[data-theme="newyear"] #snowCanvas.active { opacity: 1; }
+    body > main, body > header, body > nav { position: relative; z-index: 2; }
+
+    /* Festive New Year Banner */
+    #nyBanner { display: none; }
+    html[data-theme="newyear"] #nyBanner {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(229, 184, 105, 0.22), transparent 55%),
+        radial-gradient(circle at 12% 100%, rgba(124, 196, 250, 0.14), transparent 60%),
+        linear-gradient(135deg, #10242c 0%, #0d1c24 55%, #162228 100%);
+      border: 1px solid rgba(229, 184, 105, 0.26);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .ny-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #f1cf8e;
+      background: rgba(229, 184, 105, 0.12);
+      border: 1px solid rgba(229, 184, 105, 0.26);
+      padding: 3px 8px; border-radius: 9999px;
+    }
+    .ny-count {
+      text-align: right; flex-shrink: 0;
+      padding-left: 12px;
+      border-left: 1px solid rgba(229, 184, 105, 0.20);
+    }
+
+    /* Theme swatch cards */
+    .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .theme-card {
+      position: relative;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+      padding: 10px 10px 9px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      cursor: pointer; text-align: left;
+      transition: border-color 0.18s var(--ease), transform 0.14s var(--ease), box-shadow 0.18s var(--ease);
+    }
+    .theme-card:active { transform: scale(0.97); }
+    .theme-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .theme-swatch {
+      width: 100%; height: 28px; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; padding: 0 7px; gap: 4px;
+    }
+    .theme-dot { width: 7px; height: 7px; border-radius: 9999px; }
+
   </style>
 </head>
 <body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
   <div id="toast" class="toast">Сохранено</div>
 
   <!-- Connection Gate (when bot is NOT added to profile) -->
@@ -313,6 +483,22 @@
 
     <!-- =================== OVERVIEW =================== -->
     <section id="tab-overview" class="space-y-4 view-fade">
+            <!-- New Year Hero Banner (shown in New Year theme) -->
+      <div id="nyBanner">
+        <div class="min-w-0">
+          <span class="ny-pill">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+            Зимний сезон
+          </span>
+          <div class="text-[15px] font-semibold tracking-tight mt-1.5" style="color:#f4f7fa;">С наступающим Новым годом</div>
+          <div class="text-[12px] mt-0.5" style="color:#9eb3c2;">Тихо держит личные сообщения под контролем</div>
+        </div>
+        <div class="ny-count">
+          <div id="nyDays" class="tnum text-[22px] font-semibold leading-none" style="color:#f1cf8e;">9</div>
+          <div id="nyDaysLabel" class="text-[10.5px] mt-1" style="color:#9eb3c2;">дней до 2027</div>
+        </div>
+      </div>
+
       <!-- Away toggle row -->
       <div class="panel">
         <div class="panel-row">
@@ -556,6 +742,43 @@
         </div>
       </div>
 
+            <!-- Appearance / Themes -->
+      <div class="space-y-1.5">
+        <div class="px-1 text-[12px] font-medium text-[#9ca3af]">Оформление</div>
+        <div class="panel p-3.5 space-y-3">
+          <div class="theme-grid">
+            <button type="button" class="theme-card" data-theme-choice="newyear">
+              <div class="theme-swatch" style="background:linear-gradient(135deg,#0f232b,#081116);">
+                <span class="theme-dot" style="background:#e5b869;"></span>
+                <span class="theme-dot" style="background:#7cc4fa;"></span>
+              </div>
+              <span class="text-[12px] font-medium text-white">Новый год</span>
+            </button>
+            <button type="button" class="theme-card" data-theme-choice="dark">
+              <div class="theme-swatch" style="background:linear-gradient(135deg,#1b1d21,#0c0d0f);">
+                <span class="theme-dot" style="background:#3b82f6;"></span>
+                <span class="theme-dot" style="background:#9ca3af;"></span>
+              </div>
+              <span class="text-[12px] font-medium text-white">Тёмная</span>
+            </button>
+            <button type="button" class="theme-card" data-theme-choice="light">
+              <div class="theme-swatch" style="background:linear-gradient(135deg,#ffffff,#e5e7eb);border-color:rgba(15,23,42,0.12);">
+                <span class="theme-dot" style="background:#2563eb;"></span>
+                <span class="theme-dot" style="background:#111827;"></span>
+              </div>
+              <span class="text-[12px] font-medium text-white">Светлая</span>
+            </button>
+          </div>
+          <div id="snowRow" class="flex items-center justify-between pt-2" style="border-top:1px solid var(--line);">
+            <div>
+              <div class="text-[13px] font-medium text-white">Снегопад</div>
+              <div class="text-[11.5px] text-[#9ca3af]">Мягкая зимняя анимация на фоне</div>
+            </div>
+            <button id="snowToggle" type="button" aria-label="Снегопад" class="switch on"><span class="switch-knob"></span></button>
+          </div>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-row">
           <span class="text-[13.5px] text-[#9ca3af]">Статус бота</span>
@@ -653,7 +876,10 @@
     const STORE = 'tiho_live_v7';
     try { ['tiho_pro_v6','tiho_mini_app_v5','tiho_mini_app_v4'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
     const DEFAULT_STATE = {
-      range: 7, chartMode: 'trend', away_mode: false, debounce_sec: 180,
+      range: 7, chartMode: 'trend', away_mode: false,
+      theme: 'newyear',
+      snow_enabled: true,
+      last_server: {}, debounce_sec: 180,
       quiet_enabled: true, quiet_start_hour: 23, quiet_end_hour: 9, quiet_days: [0,1,2,3,4,5,6],
       timezone: 'UTC+3', ai_enabled: false, notify_mode: 'urgent',
       reply_key: 'soft', reply_text: TEMPLATES.soft, filter: 'all', search: '', peopleSort: 'unread',
@@ -774,7 +1000,7 @@
         data: {
           labels: d.labels,
           datasets: [
-            { label: 'Входящие', data: d.incoming, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, fill: true, tension: 0.36, pointRadius: 0, pointHoverRadius: 4 },
+            { label: 'Входящие', data: d.incoming, borderColor: (state.theme === 'newyear' ? '#e5b869' : (state.theme === 'light' ? '#2563eb' : '#3b82f6')), backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 2, fill: true, tension: 0.36, pointRadius: 0, pointHoverRadius: 4 },
             { label: 'Автоответы', data: d.bot, borderColor: '#9ca3af', borderWidth: 1.5, borderDash: [4,4], fill: false, tension: 0.36, pointRadius: 0, pointHoverRadius: 3 }
           ]
         },
@@ -1038,7 +1264,11 @@
     qs.addEventListener('change', e => { state.quiet_start_hour = Number(e.target.value); persist(); renderSchedule(); });
     qe.addEventListener('change', e => { state.quiet_end_hour = Number(e.target.value); persist(); renderSchedule(); });
     tzs.addEventListener('change', e => { state.timezone = e.target.value; persist(); });
-    document.getElementById('aiToggle').addEventListener('click', () => { haptic(); state.ai_enabled = !state.ai_enabled; document.getElementById('aiToggle').classList.toggle('on', state.ai_enabled); persist(); });
+    document.getElementById('aiToggle').addEventListener('click', () => { haptic(); state.ai_enabled = !state.ai_enabled; document.getElementById('aiToggle').classList.toggle('on', state.ai_enabled);
+    if (tzs) tzs.value = state.timezone;
+    if (qs) qs.value = state.quiet_start_hour;
+    if (qe) qe.value = state.quiet_end_hour;
+    document.getElementById('notifySelect').value = state.notify_mode; persist(); });
     document.getElementById('notifySelect').value = state.notify_mode;
     document.getElementById('notifySelect').addEventListener('change', e => { state.notify_mode = e.target.value; persist(); });
     document.getElementById('saveBtn').addEventListener('click', () => {
@@ -1083,15 +1313,145 @@
     })();
 
 
-    // Hydrate live bot state from URL query params
-    if (params.has('away')) state.away_mode = params.get('away') === '1';
-    if (params.has('delay')) state.debounce_sec = Math.max(15, numParam('delay', 180));
-    if (params.has('qon')) state.quiet_enabled = params.get('qon') === '1';
-    if (params.has('qs')) state.quiet_start_hour = numParam('qs', 23) % 24;
-    if (params.has('qe')) state.quiet_end_hour = numParam('qe', 9) % 24;
-    if (params.has('tz')) state.timezone = 'UTC' + (numParam('tz', 3) >= 0 ? '+' : '') + numParam('tz', 3);
-    if (params.has('ai')) state.ai_enabled = params.get('ai') === '1';
-    if (params.has('notify')) state.notify_mode = params.get('notify');
+    // Smart sync: only overwrite localStorage with a URL param if the bot changed it since last open
+    (function syncFromBotParams() {
+      if (!state.last_server || typeof state.last_server !== 'object') state.last_server = {};
+      const incoming = {};
+      if (params.has('away')) incoming.away = params.get('away') === '1';
+      if (params.has('delay')) incoming.delay = Math.max(15, numParam('delay', 180));
+      if (params.has('qon')) incoming.qon = params.get('qon') === '1';
+      if (params.has('qs')) incoming.qs = numParam('qs', 23) % 24;
+      if (params.has('qe')) incoming.qe = numParam('qe', 9) % 24;
+      if (params.has('tz')) incoming.tz = 'UTC' + (numParam('tz', 3) >= 0 ? '+' : '') + numParam('tz', 3);
+      if (params.has('ai')) incoming.ai = params.get('ai') === '1';
+      if (params.has('notify')) incoming.notify = params.get('notify');
+      const map = {
+        away: 'away_mode', delay: 'debounce_sec', qon: 'quiet_enabled',
+        qs: 'quiet_start_hour', qe: 'quiet_end_hour', tz: 'timezone',
+        ai: 'ai_enabled', notify: 'notify_mode'
+      };
+      let changed = false;
+      Object.keys(incoming).forEach(k => {
+        const prev = state.last_server[k];
+        if (prev === undefined || prev !== incoming[k]) {
+          state[map[k]] = incoming[k];
+          state.last_server[k] = incoming[k];
+          changed = true;
+        }
+      });
+      if (changed) persist();
+    })();
+
+    // Theme & New Year Snowfall Engine
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+    let snowFlakes = [];
+    let snowRaf = null;
+
+    function resizeSnow() {
+      if (!snowCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowCanvas.width = Math.floor(window.innerWidth * dpr);
+      snowCanvas.height = Math.floor(window.innerHeight * dpr);
+      if (snowCtx) snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      snowFlakes = Array.from({ length: 38 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.0 + Math.random() * 2.1,
+        vy: 0.35 + Math.random() * 0.75,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: 0.16 + Math.random() * 0.34,
+        drift: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function stepSnow() {
+      if (!snowCtx || !snowCanvas || state.theme !== 'newyear' || !state.snow_enabled) { snowRaf = null; return; }
+      const w = window.innerWidth, h = window.innerHeight;
+      snowCtx.clearRect(0, 0, w, h);
+      snowCtx.fillStyle = '#e8f3ff';
+      for (const f of snowFlakes) {
+        f.drift += 0.012;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.drift) * 0.28;
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+        snowCtx.globalAlpha = f.a;
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fill();
+      }
+      snowCtx.globalAlpha = 1;
+      snowRaf = requestAnimationFrame(stepSnow);
+    }
+
+    function updateNewYearCountdown() {
+      const daysEl = document.getElementById('nyDays');
+      const lblEl = document.getElementById('nyDaysLabel');
+      if (!daysEl || !lblEl) return;
+      const now = new Date();
+      const targetYear = (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 7)) ? (now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear()) : now.getFullYear() + 1;
+      const target = new Date(targetYear, 0, 1, 0, 0, 0);
+      const diffDays = Math.ceil((target - now) / 86400000);
+      if (diffDays <= 0 && now.getMonth() === 0 && now.getDate() <= 7) {
+        daysEl.textContent = String(targetYear);
+        lblEl.textContent = 'С Новым годом!';
+      } else {
+        daysEl.textContent = String(Math.max(1, diffDays));
+        const mod10 = diffDays % 10, mod100 = diffDays % 100;
+        const word = (mod10 === 1 && mod100 !== 11) ? 'день' : ((mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) ? 'дня' : 'дней');
+        lblEl.textContent = `${word} до ${targetYear}`;
+      }
+    }
+
+    function applyTheme(t, save) {
+      const valid = ['newyear', 'dark', 'light'];
+      state.theme = valid.includes(t) ? t : 'newyear';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('.theme-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeChoice === state.theme);
+      });
+      const snowRow = document.getElementById('snowRow');
+      const snowBtn = document.getElementById('snowToggle');
+      if (snowRow) snowRow.style.display = state.theme === 'newyear' ? 'flex' : 'none';
+      if (snowBtn) snowBtn.classList.toggle('on', Boolean(state.snow_enabled));
+      if (snowCanvas) {
+        const run = state.theme === 'newyear' && Boolean(state.snow_enabled);
+        snowCanvas.classList.toggle('active', run);
+        if (run) {
+          if (!snowFlakes.length) resizeSnow();
+          if (!snowRaf) stepSnow();
+        } else if (snowCtx) {
+          snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+      if (tg && tg.setHeaderColor) {
+        try { tg.setHeaderColor(state.theme === 'light' ? '#f3f4f6' : (state.theme === 'newyear' ? '#081116' : '#0c0d0f')); } catch (e) {}
+      }
+      if (tg && tg.setBackgroundColor) {
+        try { tg.setBackgroundColor(state.theme === 'light' ? '#f3f4f6' : (state.theme === 'newyear' ? '#081116' : '#0c0d0f')); } catch (e) {}
+      }
+      updateNewYearCountdown();
+      if (save) persist();
+      if (typeof renderAnalytics === 'function') { try { renderAnalytics(); } catch (e) {} }
+    }
+
+    window.addEventListener('resize', () => { if (state.theme === 'newyear' && state.snow_enabled) resizeSnow(); });
+    document.querySelectorAll('.theme-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic();
+        applyTheme(btn.dataset.themeChoice, true);
+        const names = { newyear: 'Новогодняя тема', dark: 'Тёмная тема', light: 'Светлая тема' };
+        toast(names[state.theme] || 'Тема изменена');
+      });
+    });
+    document.getElementById('snowToggle')?.addEventListener('click', () => {
+      haptic();
+      state.snow_enabled = !state.snow_enabled;
+      applyTheme(state.theme, true);
+    });
+    applyTheme(state.theme || 'newyear', false);
 
 
     // Hydrate real chats passed by @tihomode_bot (?chats=...)
@@ -1100,22 +1460,33 @@
       if (rawChats) {
         const parsed = JSON.parse(rawChats);
         if (Array.isArray(parsed)) {
+          const existingById = new Map((state.users || []).map(u => [String(u.id), u]));
           state.users = parsed.map((c, idx) => {
-            const name = c.name || c.handle || 'Контакт';
+            const id = c.id || (idx + 1);
+            const prev = existingById.get(String(id));
+            const name = c.name || c.handle || (prev ? prev.name : 'Контакт');
             const d = c.ts ? new Date(c.ts * 1000) : null;
-            const timeStr = d ? (String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0')) : '';
+            const timeStr = d ? (String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0')) : (prev ? prev.last : '');
+            const baseMsgs = c.text ? [{ from: 'them', time: timeStr, text: c.text }] : [];
+            const msgs = prev && Array.isArray(prev.messages) && prev.messages.length ? prev.messages : baseMsgs;
             return {
-              id: c.id || (idx + 1),
+              id,
               name,
               ini: (name[0] || 'K').toUpperCase(),
-              bg: ['#262930','#1f2d40','#1d362d','#2f2638'][idx % 4],
-              handle: c.handle || '',
-              cat: c.cat || 'personal',
-              unread: 1, total: 1, bot: 0, self: 0,
-              last: timeStr, order: idx + 1, vip: false,
-              messages: c.text ? [{ from: 'them', time: timeStr, text: c.text }] : []
+              bg: prev ? prev.bg : ['#262930','#1f2d40','#1d362d','#2f2638'][idx % 4],
+              handle: c.handle || (prev ? prev.handle : ''),
+              cat: c.cat || (prev ? prev.cat : 'personal'),
+              unread: prev ? prev.unread : 1,
+              total: prev ? prev.total : 1,
+              bot: prev ? prev.bot : 0,
+              self: prev ? prev.self : 0,
+              last: timeStr,
+              order: idx + 1,
+              vip: prev ? Boolean(prev.vip) : false,
+              messages: msgs
             };
           });
+          persist();
         }
       }
     } catch (e) {}
