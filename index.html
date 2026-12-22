@@ -1552,16 +1552,24 @@
       const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
       if (u && u.first_name) document.getElementById('welcomeTitle').textContent = `Добро пожаловать, ${u.first_name}`;
       let timer = null;
+      const WELCOME_KEY = 'tiho_welcomed_v1';
+      function hasSeenWelcome() { try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { return false; } }
+      function markWelcomeSeen() { try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {} }
       function apply(ok, showSplash) {
         connected = ok; pl.textContent = ok ? 'Подключён' : 'Не подключён'; clearTimeout(timer);
         if (!ok) { splash.classList.add('hidden-gate'); gate.classList.remove('hidden-gate'); }
         else {
           gate.classList.add('hidden-gate');
-          if (showSplash) { splash.classList.remove('hidden-gate'); timer = setTimeout(() => splash.classList.add('hidden-gate'), 2200); }
-          else splash.classList.add('hidden-gate');
+          if (showSplash && !hasSeenWelcome()) {
+            markWelcomeSeen();
+            splash.classList.remove('hidden-gate');
+            timer = setTimeout(() => splash.classList.add('hidden-gate'), 2200);
+          } else {
+            splash.classList.add('hidden-gate');
+          }
         }
       }
-      document.getElementById('welcomeEnterBtn').addEventListener('click', () => { clearTimeout(timer); splash.classList.add('hidden-gate'); });
+      document.getElementById('welcomeEnterBtn').addEventListener('click', () => { markWelcomeSeen(); clearTimeout(timer); splash.classList.add('hidden-gate'); });
       document.getElementById('gateOpenBotBtn').addEventListener('click', () => { if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me/tihomode_bot'); else window.open('https://t.me/tihomode_bot', '_blank'); });
       document.getElementById('gateCheckBtn').addEventListener('click', () => {
         haptic();
@@ -1777,7 +1785,7 @@
       if (hist.length) {
         parts += hist.map((h, i) => `
           <div>
-            <div class="text-[11px] text-[#9ca3af] mb-1">Было${i > 0 ? ' (ред. ' + (i + 1) + ')' : ''}${h.time ? ' · ' + esc(h.time) : ''}</div>
+            <div class="text-[11px] text-[#9ca3af] mb-1">Было${i > 0 ? ' (ред. ' + (i + 1) + ')' : ''}${(h.time || h.ts) ? ' · ' + esc(h.time || (() => { const d = new Date(h.ts * 1000); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); })()) : ''}</div>
             <div class="diff-box old">${esc(h.text || '')}</div>
           </div>`).join('');
       } else {
@@ -1814,7 +1822,8 @@
       }
       box.innerHTML = msgs.map((m, idx) => {
         const dir = m.from === 'them' ? 'in' : 'out';
-        const time = esc(m.time || '');
+        const _d = m.ts ? new Date(m.ts * 1000) : null;
+        const time = esc(m.time || (_d ? (String(_d.getHours()).padStart(2,'0') + ':' + String(_d.getMinutes()).padStart(2,'0')) : ''));
         const delBadge = m.deleted ? `<span class="msg-badge-btn del" title="Удалено">${SVG_TRASH}</span>` : '';
         const edtBadge = m.edited ? `<button type="button" data-diff="${idx}" class="msg-badge-btn edt" title="Показать изменения">${SVG_PENCIL}</button>` : '';
         const meta = `<span class="msg-meta">${delBadge}${edtBadge}<span>${time}</span></span>`;
